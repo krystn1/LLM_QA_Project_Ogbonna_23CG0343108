@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 LLM Q&A System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+<div class="container">
+    <header>
+        <i class="fas fa-brain"></i>
+        <h1>LLM Question Answering System</h1>
+    </header>
+
+    <div class="input-area">
+        <textarea id="question" placeholder="Enter your question here..."></textarea>
+        <button onclick="ask()" id="ask-button">Ask</button>
+    </div>
+
+    <div id="result" class="result-area hidden">
+        <div class="result-box">
+            <h3><i class="fas fa-filter"></i> Processed Question:</h3>
+            <p id="processed" class="result-content"></p>
+        </div>
+
+        <div class="result-box">
+            <h3><i class="fas fa-comment-dots"></i> Answer:</h3>
+            <p id="answer" class="result-content"></p>
+        </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Thinking...</p>
+    </div>
+</div>
+
+<script>
+function ask() {
+    const question = document.getElementById("question").value.trim();
+    const resultDiv = document.getElementById("result");
+    const loadingDiv = document.getElementById("loading");
+    const processedP = document.getElementById("processed");
+    const answerP = document.getElementById("answer");
+
+    if (!question) {
+        alert("Please enter a question!");
+        return;
+    }
+
+    // 1. Hide results, show loading animation
+    resultDiv.classList.add("hidden");
+    loadingDiv.classList.remove("hidden");
+    document.getElementById("ask-button").disabled = true;
+
+    // 2. Clear previous content immediately
+    processedP.innerText = '...';
+    answerP.innerText = '...';
+
+    fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question})
+    })
+    .then(res => res.json())
+    .then(data => {
+        // 3. Update content
+        processedP.innerText = data.processed_question;
+        answerP.innerText = data.answer;
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        answerP.innerText = 'An error occurred while fetching the answer.';
+    })
+    .finally(() => {
+        // 4. Hide loading, show results, re-enable button
+        loadingDiv.classList.add("hidden");
+        resultDiv.classList.remove("hidden");
+        document.getElementById("ask-button").disabled = false;
+    });
+}
+</script>
+
+</body>
+</html>
