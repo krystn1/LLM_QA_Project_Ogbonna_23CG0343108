@@ -1,5 +1,5 @@
 Name: Jessica Ogbonna
 Matric Number: 23CG034108
 
-Hosted Web App URL:
-GitHub Repository URL:
+Hosted Web App URL: https://llm-qa-project-ogbonna.onrender.com
+GitHub Repository URL: https://github.com/krystn1/LLM_QA_Project_Ogbonna
